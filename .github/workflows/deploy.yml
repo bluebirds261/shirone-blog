@@ -42,6 +42,29 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
           printf '%s\n' "${{ secrets.VPS_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
 
+
+      - name: Notify ntfy (success)
+        if: success()
+        run: |
+          curl -s -m 10 -H "Authorization: Bearer ${{ secrets.NTFY_TOKEN }}" \
+            -H "Title: [blog] 部署成功" \
+            -H "Priority: 3" \
+            -H "Tags: white_check_mark" \
+            -H "Click: https://blog.21260993.xyz" \
+            -d "commit ${{ github.sha }} 已上线" \
+            https://ntfy.hk.21260993.xyz/blog || true
+
+      - name: Notify ntfy (failure)
+        if: failure()
+        run: |
+          curl -s -m 10 -H "Authorization: Bearer ${{ secrets.NTFY_TOKEN }}" \
+            -H "Title: [blog] 部署失败" \
+            -H "Priority: 4" \
+            -H "Tags: rotating_light" \
+            -H "Click: https://github.com/bluebirds261/shirone-blog/actions" \
+            -d "commit ${{ github.sha }} 构建/部署失败" \
+            https://ntfy.hk.21260993.xyz/blog || true
+
       - name: Deploy to VPS
         run: |
           rsync -az --delete --chmod=D755,F644 \
