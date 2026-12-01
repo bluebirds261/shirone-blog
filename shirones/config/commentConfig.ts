@@ -37,9 +37,9 @@ import { withUserConfig } from "@/utils/config-overlay.ts";
  */
 export const commentConfig: CommentConfig = withUserConfig("comment", {
 	/** 全局评论总开关：false 时完全不加载评论脚本与 DOM */
-	enable: false,
+	enable: true,
 	/** 评论提供商类型："none" | "twikoo" | "giscus" | "waline" */
-	provider: "none",
+	provider: "giscus",
 	/** 是否开启视口懒加载：滚动进入视口才动态加载评论组件（推荐 true） */
 	lazy: true,
 	/** Twikoo 专有配置 */
@@ -49,20 +49,20 @@ export const commentConfig: CommentConfig = withUserConfig("comment", {
 		/** Twikoo 前端 JS 脚本 CDN 地址 */
 		scriptUrl: "https://cdn.jsdelivr.net/npm/twikoo@1.7.20/dist/twikoo.min.js",
 		/** 评论语言："auto"（跟随站点）| "zh-CN" | "zh-TW" | "en" | "ja" 等 */
-		lang: "auto",
+		lang: "zh-CN",
 		/** 评论输入框占位提示文本 */
 		placeholder: "Share your thoughts...",
 	},
 	/** Giscus 专有配置（基于 GitHub Discussions，评论数据存储在公开仓库中） */
 	giscus: {
 		/** 公开仓库，格式 "owner/repo"（必填） */
-		repo: "",
+		repo: "bluebirds261/shirone-blog",
 		/** 仓库 ID，从 giscus.app 配置生成器获取（必填） */
-		repoId: "",
+		repoId: "R_kgDOWCb2aA",
 		/** Discussion 分类名，如 "Announcements"；留空表示不限制分类搜索范围 */
 		category: "Announcements",
 		/** 分类 ID，从 giscus.app 配置生成器获取（必填） */
-		categoryId: "",
+		categoryId: "DIC_kwDOWCb2aM4DMYDx",
 		/** 页面 ↔ Discussion 映射：pathname（默认）/ url / title / og:title / specific / number */
 		mapping: "pathname",
 		/** 严格标题匹配（SHA-1 校验），避免 GitHub 模糊搜索误配相似标题 */

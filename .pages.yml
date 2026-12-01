@@ -1,0 +1,38 @@
+# Pages CMS 配置（app.pagescms.org 读取）
+# 文档：https://pagescms.org/docs/configuration/
+
+media:
+  - name: post-images
+    label: 文章图片
+    input: public/images/uploads
+    output: /images/uploads
+    categories: [image]
+    extensions: [jpg, jpeg, png, gif, webp, avif, svg]
+    rename: safe
+
+content:
+  - name: posts
+    label: 文章
+    type: collection
+    path: shirones/content/posts
+    format: yaml-frontmatter
+    fields:
+      - { name: title, label: 标题, type: string, required: true }
+      - { name: published, label: 发布日期, type: date, required: true }
+      - { name: description, label: 摘要, type: string, description: "显示在文章列表和 SEO 描述里" }
+      - { name: category, label: 分类, type: string }
+      - { name: pinned, label: 置顶, type: boolean, default: false }
+      - { name: draft, label: 草稿, type: boolean, default: false }
+      - { name: image, label: 封面图, type: image }
+      - { name: body, label: 正文, type: rich-text }
+
+  - name: moments
+    label: 动态
+    type: collection
+    path: shirones/content/moments
+    format: yaml-frontmatter
+    fields:
+      - { name: published, label: 发布时间, type: date, required: true }
+      - { name: pinned, label: 置顶, type: boolean, default: false }
+      - { name: draft, label: 草稿, type: boolean, default: false }
+      - { name: body, label: 内容, type: rich-text }
