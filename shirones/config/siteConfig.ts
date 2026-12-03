@@ -10,7 +10,7 @@ import { withUserConfig } from "@/utils/config-overlay.ts";
  * 类型见 src/types/config.ts。
  */
 export const siteConfig: SiteConfig = withUserConfig("site", {
-	site: "https://blog.jp.21260993.xyz/",
+	site: "https://blog.hk.21260993.xyz/",
 	base: "/",
 	title: "Bluebirds 的小站",
 	subtitle: "记录生活、折腾与喜欢的东西",

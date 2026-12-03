@@ -41,7 +41,7 @@ Obsidian 只是编辑器，**不需要装任何插件也能用**；要自动同�
 4. 注意：手机端大仓库同步较慢，`node_modules` 不要提交（仓库里本来就没有）
 
 ### 方案 C：电脑端 Obsidian + 手机只读
-电脑 Obsidian 写作并 push，手机浏览器直接看 `https://blog.jp.21260993.xyz`（发布后 1–2 分钟生效）。
+电脑 Obsidian 写作并 push，手机浏览器直接看 `https://blog.hk.21260993.xyz`（发布后 1–2 分钟生效）。
 
 ---
 
