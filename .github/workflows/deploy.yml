@@ -50,7 +50,7 @@ jobs:
             -H "Title: [blog] 部署成功" \
             -H "Priority: 3" \
             -H "Tags: white_check_mark" \
-            -H "Click: https://blog.hk.21260993.xyz" \
+            -H "Click: https://blog.jp.21260993.xyz" \
             -d "commit ${{ github.sha }} 已上线" \
             https://ntfy.hk.21260993.xyz/blog || true
 
