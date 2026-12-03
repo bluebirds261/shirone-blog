@@ -1,0 +1,23 @@
+name: Ops Temp
+on:
+  workflow_dispatch:
+jobs:
+  ops:
+    runs-on: ubuntu-latest
+    steps:
+      - name: SSH fix
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "${{ secrets.VPS_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          ssh -o StrictHostKeyChecking=yes -i ~/.ssh/id_ed25519 "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" '
+            hostname
+            echo "x-ui before: $(systemctl is-active x-ui || true)"
+            systemctl start x-ui || true
+            sleep 3
+            echo "x-ui after: $(systemctl is-active x-ui || true)"
+            echo "caddy: $(systemctl is-active caddy || true)"
+            ss -lunp | grep ":443" | head -3 || true
+            ls -l /etc/x-ui/cert/hy-nodehk.pem /etc/x-ui/cert/hy-nodehk.key 2>&1 || true
+          '
